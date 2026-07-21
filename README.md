@@ -2,7 +2,7 @@
  * @Author: left4d 3190836003@qq.com
  * @Date: 2026-07-13 20:38:37
  * @LastEditors: left4d 3190836003@qq.com
- * @LastEditTime: 2026-07-22 01:54:18
+ * @LastEditTime: 2026-07-22 02:45:05
  * @FilePath: \undefinedf:\code\Python code\Lab_handright\lab_latex_js\readme.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -43,7 +43,7 @@
 如果你希望使用下拉列表里面的其他模型，可以在[**核心特性**的**识别处**](#recognition)的网址下载模型，并放到 `/models` 文件夹处。
 ---
 
-## 🛠 手动启动（源码运行）
+## 手动启动（源码运行）
 
 如果你希望从源码运行，请确保以下环境已就绪：
 
@@ -51,6 +51,13 @@
 - **Python**：3.8 ~ 3.11（推荐 3.11）
 - **CUDA Toolkit**（GPU 加速）：11.8 或 12.6
 - **cuDNN**（GPU 加速）：v8.9.x
+
+
+### 安装 Node.js 依赖
+由于 GitHub 仓库不包含 `node_modules` 文件夹，请先在项目根目录下执行以下命令，自动安装 MathJax 服务所需的依赖：
+```bash
+npm install
+```
 
 ### 安装 Python 依赖
 
