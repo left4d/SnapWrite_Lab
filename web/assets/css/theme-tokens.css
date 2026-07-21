@@ -1,0 +1,53 @@
+:root {
+    color-scheme: light;
+    --app-bg: #f4f6f2;
+    --app-bg-rgb: 244 246 242;
+    --app-surface: #ffffff;
+    --app-surface-rgb: 255 255 255;
+    --app-surface-muted: #f7f8f6;
+    --app-surface-raised: #eef2ec;
+    --app-sidebar: #edf1e9;
+    --app-input-bg: #fbfcfa;
+    --app-text: #20262f;
+    --app-text-rgb: 32 38 47;
+    --app-text-muted: #667085;
+    --app-text-subtle: #98a2b3;
+    --app-border: rgb(32 38 47 / 0.10);
+    --app-border-strong: rgb(32 38 47 / 0.17);
+    --app-accent: #78916c;
+    --app-accent-rgb: 120 145 108;
+    --app-accent-hover: #687f5e;
+    --app-accent-soft: rgb(120 145 108 / 0.16);
+    --app-accent-softer: rgb(120 145 108 / 0.09);
+    --app-on-accent: #ffffff;
+    --app-focus: rgb(120 145 108 / 0.34);
+    --app-shadow-rgb: 26 34 45;
+    --app-overlay: rgb(16 24 40 / 0.45);
+    --app-code-bg: #eef2ec;
+    --app-scrollbar: #c8d0c3;
+    --app-danger: #e5484d;
+    --app-radius-sm: 8px;
+    --app-radius-md: 12px;
+    --app-radius-lg: 16px;
+    --app-shadow-sm: 0 1px 2px rgb(var(--app-shadow-rgb) / 0.05), 0 4px 14px rgb(var(--app-shadow-rgb) / 0.04);
+    --app-shadow-md: 0 8px 28px rgb(var(--app-shadow-rgb) / 0.08);
+    --app-shadow-lg: 0 24px 60px rgb(var(--app-shadow-rgb) / 0.18);
+}
+
+:root[data-color-scheme="dark"] {
+    color-scheme: dark;
+}
+
+:root,
+body,
+.app-sidebar,
+.app-main,
+.advanced-card,
+.folder-body,
+.input,
+.textarea,
+.select,
+.soft-button,
+.theme-preset-btn {
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}

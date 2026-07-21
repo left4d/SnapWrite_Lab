@@ -1,0 +1,119 @@
+/* 设置表单 */
+.setting-list { display: flex; flex-direction: column; gap: 15px; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 42px; }
+.setting-row + .setting-row { padding-top: 15px; border-top: 1px solid var(--app-border); }
+.setting-label { color: var(--app-text-muted); font-size: 12px; font-weight: 700; }
+.setting-help { margin-top: 3px; color: var(--app-text-subtle); font-size: 10px; line-height: 1.4; }
+.range-pair {
+    display: grid;
+    grid-template-columns: auto 70px auto 70px;
+    align-items: center;
+    gap: 7px;
+    color: var(--app-text-subtle);
+    font-size: 10px;
+}
+.range-pair input[type="number"] {
+    width: 70px;
+    height: 31px;
+    padding: 0 8px;
+    border: 1px solid var(--app-border);
+    border-radius: 8px;
+    outline: none;
+    background: var(--app-input-bg);
+    color: var(--app-text);
+    font-size: 12px;
+    text-align: center;
+}
+.range-pair input[type="number"]:focus { border-color: var(--app-accent); box-shadow: 0 0 0 3px var(--app-focus); }
+.setting-range { width: min(220px, 46%); }
+.range-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.range-value {
+    min-width: 44px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: var(--app-accent-softer);
+    color: var(--app-text-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+    text-align: center;
+}
+.switch-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 14px;
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+    background: var(--app-surface-muted);
+}
+.switch-line + .switch-line { margin-top: 11px; }
+.pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 18px; }
+.pipeline-step {
+    padding: 7px 10px;
+    border: 1px solid var(--app-border);
+    border-radius: 999px;
+    background: var(--app-surface-muted);
+    color: var(--app-text-muted);
+    font-size: 10px;
+    font-weight: 700;
+}
+.pipeline-arrow { color: var(--app-text-subtle); font-size: 11px; }
+.info-note {
+    display: flex;
+    gap: 9px;
+    margin-top: 16px;
+    padding: 11px 12px;
+    border: 1px solid var(--app-border);
+    border-radius: 11px;
+    background: var(--app-surface-muted);
+    color: var(--app-text-muted);
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+/* 机制说明独立面板 */
+.mechanism-action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+    margin-top: 12px;
+}
+.mechanism-action {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+    background: var(--app-surface-muted);
+    color: var(--app-text);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+.mechanism-action:hover {
+    transform: translateY(-1px);
+    border-color: var(--app-accent);
+    background: var(--app-accent-softer);
+    box-shadow: var(--app-shadow-sm);
+}
+.mechanism-action-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--app-accent-soft);
+    font-size: 17px;
+}
+.mechanism-action > span:last-child { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.mechanism-action strong { overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.mechanism-action small { color: var(--app-text-subtle); font-size: 9px; line-height: 1.35; }
+
+@media (max-width: 1180px) {
+    .mechanism-action-grid { grid-template-columns: 1fr; }
+}

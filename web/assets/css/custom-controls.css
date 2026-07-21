@@ -1,0 +1,243 @@
+/* Theme-native replacement layer for select and color controls. */
+.native-control-proxy,
+.native-color-proxy {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    clip-path: inset(50%) !important;
+    border: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.custom-select-shell {
+    position: relative;
+    display: inline-block;
+    min-width: 0;
+    vertical-align: middle;
+}
+.custom-select-trigger {
+    width: 100%;
+    min-height: 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 12px;
+    border: 1px solid var(--app-border);
+    border-radius: 11px;
+    outline: none;
+    background: linear-gradient(180deg, rgb(var(--app-surface-rgb) / .92), var(--app-input-bg));
+    color: var(--app-text);
+    box-shadow: inset 0 1px 0 rgb(var(--app-surface-rgb) / .7), var(--app-shadow-sm);
+    font-size: .78rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+.custom-select-shell.is-sm .custom-select-trigger { min-height: 2rem; padding: 0 10px; font-size: .75rem; }
+.custom-select-shell.is-xs .custom-select-trigger { min-height: 1.55rem; padding: 0 8px; border-radius: 8px; font-size: .69rem; }
+.custom-select-trigger:hover:not(:disabled) {
+    border-color: var(--app-border-strong);
+    background: var(--app-surface);
+}
+.custom-select-trigger:active:not(:disabled) { transform: translateY(1px); }
+.custom-select-trigger:focus-visible,
+.custom-select-trigger[aria-expanded="true"] {
+    border-color: var(--app-accent);
+    box-shadow: 0 0 0 3px var(--app-focus), inset 0 1px 0 rgb(var(--app-surface-rgb) / .7);
+}
+.custom-select-trigger:disabled { opacity: .55; cursor: default; }
+.custom-select-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.custom-select-arrow {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-right: 1.5px solid var(--app-text-muted);
+    border-bottom: 1.5px solid var(--app-text-muted);
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 150ms ease;
+}
+.custom-select-trigger[aria-expanded="true"] .custom-select-arrow { transform: translateY(2px) rotate(225deg); }
+.custom-select-menu {
+    position: fixed;
+    z-index: 20000;
+    overflow: auto;
+    padding: 5px;
+    border: 1px solid var(--app-border-strong);
+    border-radius: 13px;
+    background: rgb(var(--app-surface-rgb) / .98);
+    color: var(--app-text);
+    box-shadow: var(--app-shadow-lg), inset 0 1px 0 rgb(var(--app-surface-rgb) / .8);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    animation: customControlIn 130ms ease-out;
+}
+.custom-select-option {
+    width: 100%;
+    min-height: 31px;
+    display: flex;
+    align-items: center;
+    padding: 5px 9px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--app-text-muted);
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+}
+.custom-select-option:hover,
+.custom-select-option.is-active { background: var(--app-accent-softer); color: var(--app-text); }
+.custom-select-option.is-selected {
+    background: var(--app-accent-soft);
+    color: var(--app-text);
+    font-weight: 750;
+}
+.custom-select-option.is-selected::before {
+    content: "✓";
+    margin-right: 7px;
+    color: var(--app-accent);
+    font-weight: 900;
+}
+.custom-select-option:disabled { opacity: .38; cursor: default; }
+.custom-select-group {
+    padding: 8px 9px 4px;
+    color: var(--app-text-subtle);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.custom-color-original-visual { display: none !important; }
+.custom-color-trigger {
+    position: relative;
+    flex: 0 0 auto;
+    padding: 3px;
+    border: 1px solid var(--app-border);
+    border-radius: 10px;
+    outline: none;
+    background:
+        conic-gradient(from 0deg, #ff5454, #ffd84d, #63d66f, #48d7d7, #5d79ff, #c06cff, #ff5454);
+    box-shadow: var(--app-shadow-sm);
+    cursor: pointer;
+    transition: transform 120ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+.custom-color-trigger.is-compact { width: 26px; height: 26px; padding: 2px; border-radius: 999px; }
+.custom-color-trigger.is-field { width: 34px; height: 34px; }
+.custom-color-trigger:hover { transform: translateY(-1px) scale(1.03); }
+.custom-color-trigger:focus-visible,
+.custom-color-trigger[aria-expanded="true"] { border-color: var(--app-accent); box-shadow: 0 0 0 3px var(--app-focus), var(--app-shadow-sm); }
+.custom-color-trigger-swatch {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--app-surface);
+    border-radius: inherit;
+    background: var(--custom-color, #000000);
+    box-shadow: inset 0 0 0 1px rgb(var(--app-text-rgb) / .12);
+}
+.custom-color-trigger.is-transparent .custom-color-trigger-swatch {
+    background-color: #fff;
+    background-image:
+        linear-gradient(45deg, #d8dde4 25%, transparent 25%),
+        linear-gradient(-45deg, #d8dde4 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #d8dde4 75%),
+        linear-gradient(-45deg, transparent 75%, #d8dde4 75%);
+    background-size: 8px 8px;
+    background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}
+.custom-color-panel {
+    position: fixed;
+    z-index: 20010;
+    width: 276px;
+    padding: 12px;
+    border: 1px solid var(--app-border-strong);
+    border-radius: 16px;
+    background: rgb(var(--app-surface-rgb) / .98);
+    color: var(--app-text);
+    box-shadow: var(--app-shadow-lg), inset 0 1px 0 rgb(var(--app-surface-rgb) / .82);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    animation: customControlIn 140ms ease-out;
+}
+.custom-color-sv {
+    position: relative;
+    height: 154px;
+    overflow: hidden;
+    border: 1px solid var(--app-border);
+    border-radius: 11px;
+    background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+    cursor: crosshair;
+    touch-action: none;
+}
+.custom-color-thumb,
+.custom-color-hue-thumb {
+    position: absolute;
+    z-index: 2;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    box-shadow: 0 1px 5px rgb(0 0 0 / .45);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+.custom-color-hue {
+    position: relative;
+    height: 13px;
+    margin: 11px 1px;
+    border-radius: 999px;
+    background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+    box-shadow: inset 0 0 0 1px rgb(var(--app-text-rgb) / .12);
+    cursor: ew-resize;
+    touch-action: none;
+}
+.custom-color-hue-thumb { top: 50%; width: 12px; height: 19px; }
+.custom-color-value-row { display: grid; grid-template-columns: 34px 1fr; gap: 9px; align-items: center; }
+.custom-color-current { width: 34px; height: 34px; border: 1px solid var(--app-border); border-radius: 9px; box-shadow: inset 0 0 0 2px rgb(var(--app-surface-rgb) / .4); }
+.custom-color-hex,
+.custom-color-number-field input {
+    width: 100%;
+    height: 34px;
+    padding: 0 9px;
+    border: 1px solid var(--app-border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--app-input-bg);
+    color: var(--app-text);
+    font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    text-align: center;
+}
+.custom-color-hex:focus,
+.custom-color-number-field input:focus { border-color: var(--app-accent); box-shadow: 0 0 0 3px var(--app-focus); }
+.custom-color-rgb-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 9px; }
+.custom-color-number-field { display: grid; gap: 4px; color: var(--app-text-subtle); font-size: 9px; text-align: center; }
+.custom-color-number-field input { height: 31px; padding: 0 3px; }
+.custom-color-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--app-border); }
+.custom-color-footer span { color: var(--app-text-subtle); font-size: 9px; }
+.custom-color-done {
+    height: 29px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--app-accent);
+    color: var(--app-on-accent);
+    font-size: 11px;
+    font-weight: 800;
+}
+.custom-color-done:hover { background: var(--app-accent-hover); }
+
+@keyframes customControlIn {
+    from { opacity: 0; transform: translateY(-4px) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .custom-select-menu, .custom-color-panel { animation: none; }
+}

@@ -1,0 +1,95 @@
+/* 高级配置布局 */
+.advanced-shell {
+    min-height: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--app-border);
+    border-radius: 18px;
+    background: rgb(var(--app-surface-rgb) / 0.48);
+    box-shadow: var(--app-shadow-md);
+}
+.advanced-tabs {
+    display: flex;
+    gap: 7px;
+    padding: 10px;
+    border-bottom: 1px solid var(--app-border);
+    background: rgb(var(--app-surface-rgb) / 0.68);
+    backdrop-filter: blur(12px);
+}
+.advanced-tab {
+    position: relative;
+    min-width: 112px;
+    height: 35px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--app-text-subtle);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+.advanced-tab:hover { color: var(--app-text); background: var(--app-accent-softer); }
+.advanced-tab.is-active {
+    color: var(--app-text);
+    background: var(--app-surface);
+    border-color: var(--app-border);
+    box-shadow: var(--app-shadow-sm);
+}
+.advanced-content { position: relative; min-height: 0; flex: 1; }
+.advanced-panel {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+    overflow: auto;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(8px);
+    transition: opacity 180ms ease, transform 220ms ease, visibility 0s linear 220ms;
+}
+.advanced-panel.is-active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+    transition-delay: 0s;
+}
+.advanced-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--app-border);
+    border-radius: 15px;
+    background: var(--app-surface);
+    box-shadow: var(--app-shadow-sm);
+}
+.advanced-card-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--app-text);
+    font-size: 14px;
+    font-weight: 800;
+}
+.advanced-card-title .card-icon {
+    display: inline-flex;
+    width: 29px;
+    height: 29px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: var(--app-accent-soft);
+    font-size: 14px;
+}
+.advanced-card-description {
+    margin: 7px 0 16px 38px;
+    color: var(--app-text-subtle);
+    font-size: 11px;
+    line-height: 1.55;
+}

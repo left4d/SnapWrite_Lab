@@ -1,0 +1,19 @@
+/*
+ * 样式入口：结构样式与主题令牌分离，无需构建工具。
+ */
+@import url("./assets/css/theme-tokens.css");
+@import url("./assets/css/base.css");
+@import url("./assets/css/window.css");
+@import url("./assets/css/navigation.css");
+@import url("./assets/css/parameter-cards.css");
+@import url("./assets/css/page-header.css");
+@import url("./assets/css/advanced-layout.css");
+@import url("./assets/css/settings.css");
+@import url("./assets/css/model-page.css");
+@import url("./assets/css/modal.css");
+@import url("./assets/css/theme-panel.css");
+@import url("./assets/css/theme-components.css");
+@import url("./assets/css/custom-controls.css");
+@import url("./assets/css/responsive.css");
+
+

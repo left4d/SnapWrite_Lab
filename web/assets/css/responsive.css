@@ -1,0 +1,15 @@
+@media (max-width: 1050px) {
+    .advanced-panel { grid-template-columns: 1fr; }
+    .page-heading { align-items: flex-start; flex-direction: column; }
+    .config-toolbar { width: 100%; }
+    .config-name { flex: 1; }
+    .theme-card { min-height: auto; }
+}
+@media (max-width: 760px) {
+    .theme-preset-grid { grid-template-columns: 1fr; }
+    .theme-section-note { display: none; }
+    .theme-preview { height: 130px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

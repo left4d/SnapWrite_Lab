@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>正在启动手写模拟实验室</title>
+    <script src="assets/js/config/theme-bootstrap.js"></script>
+    <link rel="stylesheet" href="assets/css/theme-tokens.css" />
+    <link rel="stylesheet" href="assets/css/splash.css" />
+</head>
+<body>
+    <main class="startup-card" aria-live="polite">
+        <div class="startup-glow" aria-hidden="true"></div>
+        <button id="startup-close" class="startup-close" type="button" aria-label="关闭程序" title="关闭程序">×</button>
+        <header class="startup-brand">
+            <span class="startup-logo" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="currentColor">
+                    <!-- 使用 fill-rule="evenodd" 实现内部掏空的正负形效果 -->
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M41.66,53.26H22.34a12.11,12.11,0,0,1-12.1-12.09V27.64c0-5.52,3.92-9.8,9.7-10.81a8.63,8.63,0,0,1,8.26-6.09h7.6a8.63,8.63,0,0,1,8.26,6.09c5.78,1,9.7,5.29,9.7,10.81V41.17A12.11,12.11,0,0,1,41.66,53.26Z M32,42.69a8.29,8.29,0,1,1,8.29-8.29A8.3,8.3,0,0,1,32,42.69Z M42.85,25.21h0a2,2,0,0,0-2,2,2,2,0,1,0,2-2Z"></path>
+                </svg>
+            </span>
+            <span>
+                <strong>SnapWrite</strong>
+                <small>手写模拟实验室</small>
+            </span>
+        </header>
+
+        <section class="startup-copy">
+            <div class="startup-spinner" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div>
+                <h1 id="startup-status">正在打开程序</h1>
+                <p id="startup-detail">首次启动或模型较多时可能需要几秒钟</p>
+            </div>
+        </section>
+
+        <div class="startup-progress" aria-hidden="true">
+            <span id="startup-progress-bar"></span>
+        </div>
+        <footer>
+            <span class="startup-pulse"><i></i> 本地离线组件初始化中</span>
+            <span id="startup-percent">8%</span>
+        </footer>
+    </main>
+    <script src="assets/js/modules/splash.js"></script>
+</body>
+</html>

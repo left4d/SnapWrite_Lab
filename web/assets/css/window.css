@@ -1,0 +1,38 @@
+/* --- 窗口控制按钮图标动画修复 --- */
+.btn-max-restore {
+    position: relative; 
+}
+
+.win-icon {
+    position: absolute;
+    /* 核心修复：手动绝对居中，脱离 Flex 布局的限制 */
+    top: 50%;
+    left: 50%;
+    margin-top: -10px; /* SVG 高度 20px 的一半 */
+    margin-left: -10px; /* SVG 宽度 20px 的一半 */
+    transform-origin: center;
+    
+    /* 纯 GPU 加速属性，零负担 */
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 默认状态：窗口化 (显示向外扩张的最大化图标) */
+.icon-maximize {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+.icon-restore {
+    opacity: 0;
+    transform: scale(0.3) rotate(-45deg); 
+}
+
+/* 触发状态：最大化后 (由 JS 添加 .is-maximized 类) */
+.btn-max-restore.is-maximized .icon-maximize {
+    opacity: 0;
+    transform: scale(0.3) rotate(45deg);
+}
+.btn-max-restore.is-maximized .icon-restore {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}

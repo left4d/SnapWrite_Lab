@@ -1,0 +1,13 @@
+{
+  "name": "snapwrite-mathjax-service",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Local MathJax SVG service for SnapWrite",
+  "scripts": {
+    "mathjax": "node render_server.js",
+    "check": "node --check render_server.js"
+  },
+  "dependencies": {
+    "mathjax-full": "^3.2.2"
+  }
+}

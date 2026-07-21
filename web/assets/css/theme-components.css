@@ -1,0 +1,129 @@
+/* Tailwind / DaisyUI 现有工具类的主题兼容层 */
+.bg-cream { background-color: var(--app-bg) !important; }
+.bg-sage { background-color: var(--app-accent) !important; }
+.app-sidebar.bg-sage { background-color: var(--app-sidebar) !important; }
+.bg-base-100 { background-color: var(--app-surface) !important; }
+.text-text-main, .text-gray-800, .text-gray-700 { color: var(--app-text) !important; }
+.text-gray-600, .text-gray-500 { color: var(--app-text-muted) !important; }
+.text-gray-400, .text-gray-300 { color: var(--app-text-subtle) !important; }
+.text-text-main\/60 { color: var(--app-text-muted) !important; }
+[class*="border-sage"] { border-color: var(--app-border) !important; }
+[class*="ring-sage"] { --tw-ring-color: var(--app-accent) !important; }
+
+.input, .textarea, .select {
+    border-color: var(--app-border) !important;
+    background: var(--app-input-bg) !important;
+    color: var(--app-text) !important;
+}
+.input::placeholder, .textarea::placeholder { color: var(--app-text-subtle) !important; }
+.input:focus, .textarea:focus, .select:focus {
+    border-color: var(--app-accent) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px var(--app-focus) !important;
+}
+.btn { border-color: var(--app-border); }
+.btn-disabled { background: var(--app-surface-muted) !important; color: var(--app-text-subtle) !important; }
+.badge { border-color: var(--app-border); background: var(--app-surface-muted); color: var(--app-text-muted); }
+.divider::before, .divider::after { background-color: var(--app-border) !important; }
+.toggle { border-color: var(--app-border-strong) !important; background: var(--app-surface-raised) !important; }
+.toggle:checked { border-color: var(--app-accent) !important; background: var(--app-accent) !important; }
+.range { --range-shdw: var(--app-accent) !important; color: var(--app-accent) !important; }
+.range::-webkit-slider-runnable-track { background: var(--app-surface-raised); }
+
+/* 页面中的工具类背景由语义色接管 */
+body [class*="bg-gray-50"] { background-color: var(--app-surface-muted) !important; }
+body [class*="bg-gray-100"] { background-color: var(--app-surface-raised) !important; }
+body [class*="bg-\[\#f9fbf6\]"] { background-color: var(--app-surface-muted) !important; }
+body [class*="bg-\[\#1e1e1e\]"] { background-color: #111418 !important; }
+
+/* 创作区与拖拽区 */
+.app-page > section.bg-base-100,
+.app-page .rounded-2xl.bg-base-100 {
+    border-color: var(--app-border) !important;
+    box-shadow: var(--app-shadow-sm) !important;
+}
+#btn-execute-ocr { background: var(--app-text) !important; color: var(--app-bg) !important; }
+#btn-execute-ocr:hover { opacity: .88; }
+
+:root[data-color-scheme="dark"] .theme-preset-swatches { border-color: rgb(255 255 255 / .10); }
+:root[data-color-scheme="dark"] body [class*="bg-\[\#1e1e1e\]"] { background-color: #0d1014 !important; }
+
+/* 主题化原生下拉框：vendor.css 为静态编译文件，此处只做语义覆盖。 */
+select.select,
+select {
+    color-scheme: light;
+}
+:root[data-color-scheme="dark"] select.select,
+:root[data-color-scheme="dark"] select {
+    color-scheme: dark;
+}
+select.select {
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 10px !important;
+    padding-right: 2.35rem !important;
+    border-color: var(--app-border) !important;
+    background-color: var(--app-input-bg) !important;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--app-text-muted) 50%),
+        linear-gradient(135deg, var(--app-text-muted) 50%, transparent 50%);
+    background-position:
+        calc(100% - 15px) 50%,
+        calc(100% - 10px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    color: var(--app-text) !important;
+    box-shadow: inset 0 1px 0 rgb(var(--app-surface-rgb) / 0.42);
+    transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+select.select:hover:not(:disabled) {
+    border-color: var(--app-border-strong) !important;
+    background-color: var(--app-surface) !important;
+}
+select.select:focus {
+    border-color: var(--app-accent) !important;
+    box-shadow: 0 0 0 3px var(--app-focus), inset 0 1px 0 rgb(var(--app-surface-rgb) / 0.42) !important;
+}
+select.select option,
+select.select optgroup {
+    background: var(--app-surface);
+    color: var(--app-text);
+}
+select.select option:checked {
+    background: var(--app-accent-soft);
+    color: var(--app-text);
+}
+select.select:disabled {
+    opacity: 0.58;
+    background-color: var(--app-surface-muted) !important;
+    color: var(--app-text-subtle) !important;
+}
+
+.source-cleanup-option code {
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--app-code-bg);
+    color: var(--app-text-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.92em;
+}
+
+
+/* 预览区域保持原视觉，但作为可访问按钮打开当前图片。 */
+.preview-open-button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: pointer;
+}
+.preview-open-button[aria-disabled="true"] {
+    cursor: default;
+}
+.preview-open-button:focus-visible {
+    box-shadow: inset 0 0 0 3px var(--app-focus);
+}

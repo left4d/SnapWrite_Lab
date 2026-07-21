@@ -1,0 +1,104 @@
+/* 参数卡片 */
+.cards-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding-top: 44px;
+    isolation: isolate;
+}
+.parameter-tabs {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    height: 36px;
+    padding: 4px;
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+    background: rgb(var(--app-surface-rgb) / 0.74);
+    box-shadow: var(--app-shadow-sm);
+    backdrop-filter: blur(12px);
+}
+.parameter-tab {
+    position: relative;
+    min-width: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--app-text-subtle);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.parameter-tab:hover { color: var(--app-text); background: var(--app-accent-softer); }
+.parameter-tab:active { transform: scale(0.98); }
+.parameter-tab:focus-visible { outline: 2px solid var(--app-focus); outline-offset: 2px; }
+.parameter-tab.is-active {
+    color: var(--app-text);
+    background: var(--app-surface);
+    box-shadow: var(--app-shadow-sm);
+}
+.parameter-tab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    width: 18px;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--app-accent);
+    transform: translateX(-50%);
+}
+.folder-card {
+    position: absolute;
+    top: 44px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(14px) scale(0.988);
+    transform-origin: center;
+    transition: opacity 220ms ease, transform 260ms cubic-bezier(.22, .8, .28, 1);
+    will-change: opacity, transform;
+}
+.folder-card.card--before { z-index: 1; transform: translateX(-14px) scale(0.988); }
+.folder-card.card--after { z-index: 1; transform: translateX(14px) scale(0.988); }
+.folder-card.card--current { z-index: 10; opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); }
+.folder-body {
+    position: absolute;
+    inset: 0;
+    overflow: hidden auto;
+    padding: 16px;
+    border: 1px solid var(--app-border);
+    border-radius: 14px;
+    background: var(--app-surface);
+    box-shadow: var(--app-shadow-sm);
+}
+.cards-container::before, .cards-container::after {
+    content: "";
+    position: absolute;
+    top: 50px;
+    left: 7px;
+    right: -7px;
+    bottom: -6px;
+    z-index: -1;
+    border: 1px solid var(--app-border);
+    border-radius: 14px;
+    background: rgb(var(--app-surface-rgb) / 0.58);
+    pointer-events: none;
+}
+.cards-container::after {
+    top: 56px;
+    left: 13px;
+    right: -13px;
+    bottom: -12px;
+    z-index: -2;
+    opacity: 0.65;
+}

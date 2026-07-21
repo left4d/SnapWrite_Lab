@@ -1,0 +1,166 @@
+[
+  {
+    "path": "./assets/css/advanced-layout.css",
+    "provided": true
+  },
+  {
+    "path": "./assets/css/base.css",
+    "provided": true
+  },
+  {
+    "path": "./assets/css/custom-controls.css",
+    "provided": true
+  },
+  {
+    "path": "./assets/css/modal.css",
+    "provided": true
+  },
+  {
+    "path": "./assets/css/model-page.css",
+    "provided": true
+  },
+  {
+    "path": "./assets/css/navigation.css",
+    "provided": true
+  },
+  {
+    "path": "./assets/css/page-header.css",
+    "provided": true
+  },
+  {
+    "path": "./assets/css/parameter-cards.css",
+    "provided": true
+  },
+  {
+    "path": "./assets/css/responsive.css",
+    "provided": true
+  },
+  {
+    "path": "./assets/css/settings.css",
+    "provided": true
+  },
+  {
+    "path": "./assets/css/theme-components.css",
+    "provided": true
+  },
+  {
+    "path": "./assets/css/theme-panel.css",
+    "provided": true
+  },
+  {
+    "path": "./assets/css/theme-tokens.css",
+    "provided": true
+  },
+  {
+    "path": "./assets/css/window.css",
+    "provided": true
+  },
+  {
+    "path": "assets/css/splash.css",
+    "provided": true
+  },
+  {
+    "path": "assets/css/theme-tokens.css",
+    "provided": true
+  },
+  {
+    "path": "assets/css/vendor.css",
+    "provided": true
+  },
+  {
+    "path": "assets/js/config/theme-bootstrap.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/core/dom.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/core/snapwrite.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/data/mechanism-texts.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/features/generation-controller.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/features/ocr-controller.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/forms/parameter-collector.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/main.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/modules/advanced-tabs.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/modules/config-manager.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/modules/custom-controls.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/modules/generate-action.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/modules/mechanism-modal.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/modules/page-navigation.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/modules/parameter-tabs.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/modules/preview-manager.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/modules/range-output.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/modules/splash.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/modules/terminal-link.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/modules/theme-manager.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/modules/visual-params.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/modules/window-controls.js",
+    "provided": true
+  },
+  {
+    "path": "assets/js/services/backend-client.js",
+    "provided": true
+  },
+  {
+    "path": "style.css",
+    "provided": true
+  }
+]

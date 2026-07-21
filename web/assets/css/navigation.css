@@ -1,0 +1,105 @@
+/* 页面与侧边导航 */
+.app-main { background: var(--app-bg); }
+.app-sidebar {
+    background: var(--app-sidebar) !important;
+    border-right: 1px solid var(--app-border);
+    box-shadow: 8px 0 30px rgb(var(--app-shadow-rgb) / 0.04) !important;
+}
+.app-page {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(7px);
+    transition: opacity 180ms ease, transform 220ms ease, visibility 0s linear 220ms;
+}
+.app-page.is-active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 0s;
+}
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    color: var(--app-text-muted);
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.sidebar-link:hover {
+    color: var(--app-text);
+    background: var(--app-accent-softer);
+}
+.sidebar-link:active { transform: scale(0.985); }
+.sidebar-link.is-active {
+    color: var(--app-text);
+    background: var(--app-accent-soft);
+    border-color: rgb(var(--app-accent-rgb) / 0.20);
+    box-shadow: none;
+}
+.sidebar-link .sidebar-icon {
+    width: 21px;
+    text-align: center;
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   Sidebar Navigation Styles
+   ========================================================= */
+
+/* 1. 基础状态：未选中的菜单 */
+.sidebar-link {
+    color: var(--app-text-muted); /* 默认文字和图标为较暗的灰色 */
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* 默认显示 Outline，隐藏 Filled */
+.sidebar-link .icon-outline {
+    display: block;
+}
+.sidebar-link .icon-filled {
+    display: none;
+}
+
+/* 2. 悬停状态 (Hover) */
+.sidebar-link:hover {
+    color: var(--app-text); /* 悬停时稍微变亮/加深 */
+    background-color: var(--app-surface-muted); /* 悬停时给个淡淡的背景，你可以按需开启 */
+}
+
+/* 3. 激活选中状态 (Active) */
+.sidebar-link.is-active {
+    color: var(--app-accent); /* 文字和 currentColor 图标立刻变成主题强调色 (如云端蓝) */
+    background-color: var(--app-accent-soft); /* 加上与主题色对应的浅色半透明背景，视觉效果更好 */
+    font-weight: 600; /* 选中时文字可以稍微加粗 */
+}
+
+/* 选中时：隐藏 Outline，显示 Filled */
+.sidebar-link.is-active .icon-outline {
+    display: none;
+}
+.sidebar-link.is-active .icon-filled {
+    display: block;
+}
+
+/* 针对返回创作大厅按钮的特定样式 */
+.back-home-btn {
+    display: flex;                /* 开启 Flex 布局 */
+    flex-direction: row;          /* 强制图标和文字在同一水平排 */
+    align-items: center;          /* 保证图标和文字在垂直方向居中对齐 */
+    justify-content: center;      /* 水平居中 */
+    gap: 8px;                     /* 用 gap 代替原本的 mr-2，完美控制图标和文字的间距 */
+    padding: 8px 20px;            /* 加大左右内边距，按钮立刻变长变宽松 */
+    width: auto;                  /* 让按钮宽度根据内容自适应 */
+    white-space: nowrap;          /* 防止文字在极窄屏幕下自动换行 */
+}

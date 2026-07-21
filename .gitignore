@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+outputs/
+runtime/
+ocr_temp/
+models/
+ttf_library/
+/dist/
+*.log
+.DS_Store
+Thumbs.db

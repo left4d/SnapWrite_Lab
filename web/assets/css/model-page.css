@@ -1,0 +1,10 @@
+.model-placeholder {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--app-border-strong);
+    border-radius: 18px;
+    background: rgb(var(--app-surface-rgb) / 0.54);
+}
+.model-placeholder-inner { max-width: 470px; text-align: center; }

@@ -1,0 +1,8 @@
+Pillow
+numpy
+opencv-python
+requests
+fonttools
+handright
+pywebview
+
