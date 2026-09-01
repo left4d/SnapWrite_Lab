@@ -1,6 +1,9 @@
 /*
  * 样式入口：结构样式与主题令牌分离，无需构建工具。
  */
+/* Shared design-system source: SnapWrite consumes the same tokens and recipes as Eclipin. */
+@import url("./assets/design-system/tokens.css");
+@import url("./assets/design-system/brand-recipes.css");
 @import url("./assets/css/theme-tokens.css");
 @import url("./assets/css/base.css");
 @import url("./assets/css/window.css");

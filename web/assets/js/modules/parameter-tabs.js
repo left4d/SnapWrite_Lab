@@ -44,6 +44,9 @@
                 const isActive = index === activeIndex;
                 tab.classList.toggle("is-active", isActive);
                 tab.setAttribute("aria-selected", String(isActive));
+                const panel = cards[index];
+                if (panel && !panel.id) panel.id = `parameter-panel-${index}`;
+                if (panel) tab.setAttribute("aria-controls", panel.id);
                 tab.tabIndex = isActive ? 0 : -1;
             });
 

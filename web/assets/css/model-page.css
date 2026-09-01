@@ -4,7 +4,8 @@
     align-items: center;
     justify-content: center;
     border: 1px dashed var(--app-border-strong);
-    border-radius: 18px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--app-shadow-sm);
     background: rgb(var(--app-surface-rgb) / 0.54);
 }
 .model-placeholder-inner { max-width: 470px; text-align: center; }

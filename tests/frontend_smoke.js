@@ -106,7 +106,7 @@ assert.strictEqual((html.match(/data-theme-preset=/g) || []).length, 8);
 assert.ok(html.includes('param-cleanup-source-images'));
 assert.ok(themeManager.includes('teal:') && themeManager.includes('orange:'));
 assert.ok(themeCss.includes('select.select option'));
-assert.ok(themeCss.includes('border-radius: 10px !important'));
+assert.ok(themeCss.includes('border-radius: var(--radius-sm) !important') || themeCss.includes('border-radius: 10px !important'));
 assert.ok(html.includes('id="btn-open-preview"'));
 assert.ok(html.includes('id="preview-container"'));
 const previewManager = fs.readFileSync(path.join(web, 'modules', 'preview-manager.js'), 'utf8');

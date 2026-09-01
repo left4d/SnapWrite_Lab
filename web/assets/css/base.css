@@ -18,7 +18,7 @@ body {
 ::-webkit-scrollbar-thumb {
     background-color: var(--app-scrollbar);
     border: 2px solid transparent;
-    border-radius: 999px;
+    border-radius: var(--radius-round);
     background-clip: padding-box;
 }
 input, textarea, select, button, label {

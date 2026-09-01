@@ -1,7 +1,27 @@
 /* --- 窗口控制按钮图标动画修复 --- */
 .btn-max-restore {
-    position: relative; 
+    position: relative;
+    --icon-btn-bg: transparent;
+    --icon-btn-border: transparent;
+    --icon-btn-hover-bg: var(--app-surface-muted);
+    --icon-btn-hover-border: transparent;
+    --icon-btn-radius: var(--radius-xs);
+    --icon-btn-active-transform: scale(var(--press-scale));
 }
+[data-window-action="close"] {
+    --icon-btn-radius: var(--radius-xs);
+    --icon-btn-bg: transparent;
+    --icon-btn-border: transparent;
+    --icon-btn-color: var(--app-text-muted);
+    --icon-btn-hover-bg: var(--color-danger);
+    --icon-btn-hover-border: var(--color-danger);
+    --icon-btn-hover-color: var(--color-on-accent);
+    --icon-btn-active-bg: var(--color-danger);
+    --icon-btn-active-border: var(--color-danger);
+}
+.btn-max-restore:focus-visible { outline: 2px solid var(--app-focus); outline-offset: 2px; }
+[data-window-action="minimize"]:focus-visible,
+[data-window-action="close"]:focus-visible { outline: 2px solid var(--app-focus); outline-offset: 2px; }
 
 .win-icon {
     position: absolute;

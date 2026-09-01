@@ -131,7 +131,7 @@
         function appendOption(option) {
             const item = document.createElement('button');
             item.type = 'button';
-            item.className = 'custom-select-option';
+            item.className = 'menu-item custom-select-option';
             item.textContent = option.textContent;
             item.disabled = option.disabled;
             item.setAttribute('role', 'option');

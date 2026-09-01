@@ -14,11 +14,17 @@
 
         function activatePanel(panelName, options) {
             const settings = options || {};
+            if (!tabs.some((tab) => tab.dataset.advancedTarget === panelName)) {
+                panelName = tabs[0].dataset.advancedTarget;
+            }
 
             tabs.forEach((tab) => {
                 const isActive = tab.dataset.advancedTarget === panelName;
                 tab.classList.toggle("is-active", isActive);
                 tab.setAttribute("aria-selected", String(isActive));
+                const panel = document.querySelector(`[data-advanced-panel="${tab.dataset.advancedTarget}"]`);
+                if (panel && !panel.id) panel.id = `advanced-panel-${tab.dataset.advancedTarget}`;
+                if (panel) tab.setAttribute("aria-controls", panel.id);
                 tab.tabIndex = isActive ? 0 : -1;
 
                 if (isActive && settings.focusTab) {

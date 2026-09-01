@@ -17,7 +17,7 @@
     height: 31px;
     padding: 0 8px;
     border: 1px solid var(--app-border);
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     outline: none;
     background: var(--app-input-bg);
     color: var(--app-text);
@@ -30,7 +30,7 @@
 .range-value {
     min-width: 44px;
     padding: 3px 7px;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--app-accent-softer);
     color: var(--app-text-muted);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -39,12 +39,13 @@
 }
 .switch-line {
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 18px;
     padding: 14px;
     border: 1px solid var(--app-border);
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     background: var(--app-surface-muted);
 }
 .switch-line + .switch-line { margin-top: 11px; }
@@ -65,7 +66,7 @@
     margin-top: 16px;
     padding: 11px 12px;
     border: 1px solid var(--app-border);
-    border-radius: 11px;
+    border-radius: var(--radius-md);
     background: var(--app-surface-muted);
     color: var(--app-text-muted);
     font-size: 10px;
@@ -81,12 +82,13 @@
 }
 .mechanism-action {
     min-width: 0;
+    min-height: 58px;
     display: flex;
     align-items: center;
     gap: 10px;
     padding: 12px;
     border: 1px solid var(--app-border);
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     background: var(--app-surface-muted);
     color: var(--app-text);
     text-align: left;
@@ -99,6 +101,8 @@
     background: var(--app-accent-softer);
     box-shadow: var(--app-shadow-sm);
 }
+.mechanism-action:active { transform: scale(var(--press-scale)); }
+.mechanism-action:focus-visible { outline: 2px solid var(--app-focus); outline-offset: 2px; }
 .mechanism-action-icon {
     width: 34px;
     height: 34px;
@@ -106,7 +110,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     background: var(--app-accent-soft);
     font-size: 17px;
 }

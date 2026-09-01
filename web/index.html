@@ -13,14 +13,14 @@
 <body class="app-shell flex h-screen w-screen overflow-hidden bg-cream font-sans text-text-main">
     <!-- 窗口控制按钮 -->
     <div class="window-controls absolute right-3 top-1 z-50 flex gap-1">
-        <button type="button" data-window-action="minimize" aria-label="最小化窗口" class="flex h-7 w-7 items-center justify-center rounded text-gray-500 transition-all duration-200 hover:bg-gray-200/60 hover:text-gray-800 active:scale-90">
+        <button type="button" data-window-action="minimize" aria-label="最小化窗口" class="icon-btn icon-btn--ghost flex h-7 w-7 items-center justify-center rounded text-gray-500 transition-all duration-200 hover:bg-gray-200/60 hover:text-gray-800 active:scale-90">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M5 8.5L12 15.5L19 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
         </button>
 
         <!-- 最大化 / 还原窗口 (整合在一个按钮中) -->
-        <button type="button" id="btn-maximize-restore" data-window-action="maximize" aria-label="最大化或还原窗口" class="btn-max-restore relative flex h-7 w-7 items-center justify-center rounded text-gray-500 transition-colors duration-200 hover:bg-gray-200/60 hover:text-gray-800 active:scale-90">
+        <button type="button" id="btn-maximize-restore" data-window-action="maximize" aria-label="最大化或还原窗口" class="btn-max-restore icon-btn icon-btn--ghost relative flex h-7 w-7 items-center justify-center rounded text-gray-500 transition-colors duration-200 hover:bg-gray-200/60 hover:text-gray-800 active:scale-90">
             <!-- 最大化图标 (向外扩张) -->
             <svg class="win-icon icon-maximize" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M9 15L2 22M2 22H7.85714M2 22V16.1429" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -33,7 +33,7 @@
             </svg>
         </button>
 
-        <button type="button" data-window-action="close" aria-label="关闭窗口" class="flex h-7 w-7 items-center justify-center rounded text-gray-500 transition-all duration-200 hover:bg-red-500 hover:text-white active:bg-red-600 active:scale-90">
+        <button type="button" data-window-action="close" aria-label="关闭窗口" class="icon-btn icon-btn--danger flex h-7 w-7 items-center justify-center rounded text-gray-500 transition-all duration-200 hover:bg-red-500 hover:text-white active:bg-red-600 active:scale-90">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M4 20L20 4M4 4L20 20" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -129,7 +129,7 @@
 
 
             <!-- 预览区域 -->
-            <section class="relative flex h-[45%] flex-col overflow-hidden rounded-2xl border border-sage/40 bg-base-100 shadow-sm group">
+            <section class="card relative flex h-[45%] flex-col overflow-hidden rounded-2xl border border-sage/40 bg-base-100 shadow-sm group">
                 <button id="btn-open-preview" type="button"
                         class="badge badge-ghost absolute left-4 top-3 z-20 text-xs font-bold text-gray-500 shadow-sm transition-opacity group-hover:opacity-100 cursor-pointer hover:bg-gray-200"
                         aria-label="使用系统默认程序打开当前预览图片"
@@ -143,7 +143,7 @@
                     <div class="flex items-center gap-2">
                         <label class="text-xs font-bold" style="color: var(--app-text); opacity: 0.7;">目录</label>
                         <!-- 加上 title 提示用户可以使用滚轮 -->
-                        <select id="preview-folder-select" class="select select-xs w-28 focus:outline-none transition-colors"
+                        <select id="preview-folder-select" class="field select select-xs w-28 focus:outline-none transition-colors"
                                 style="background-color: var(--app-input-bg); border-color: var(--app-border); color: var(--app-text);"
                                 title="悬停于此并滚动鼠标滚轮快速切换"></select>
                     </div>
@@ -152,7 +152,7 @@
 
                     <div class="flex items-center gap-2">
                         <label class="text-xs font-bold" style="color: var(--app-text); opacity: 0.7;">页码</label>
-                        <select id="preview-page-select" class="select select-xs w-16 focus:outline-none transition-colors"
+                        <select id="preview-page-select" class="field select select-xs w-16 focus:outline-none transition-colors"
                                 style="background-color: var(--app-input-bg); border-color: var(--app-border); color: var(--app-text);"
                                 title="悬停于此并滚动鼠标滚轮快速切换"></select>
                     </div>
@@ -170,49 +170,49 @@
             <section class="flex flex-1 gap-6 overflow-hidden">
                 <div class="w-[32%] min-w-[300px]">
                     <div class="cards-container" id="parameterCards">
-                        <div class="parameter-tabs" role="tablist" aria-label="基础参数分类">
-                            <button class="parameter-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="parameter-panel-layout" id="parameter-tab-layout" data-card-index="0">排版</button>
-                            <button class="parameter-tab" type="button" role="tab" aria-selected="false" aria-controls="parameter-panel-visual" id="parameter-tab-visual" data-card-index="1" tabindex="-1">视觉</button>
-                            <button class="parameter-tab" type="button" role="tab" aria-selected="false" aria-controls="parameter-panel-tuning" id="parameter-tab-tuning" data-card-index="2" tabindex="-1">微调</button>
+                        <div class="parameter-tabs tabs tabs--contained" role="tablist" aria-label="基础参数分类">
+                            <button class="parameter-tab tabs__item is-active" type="button" role="tab" aria-selected="true" aria-controls="parameter-panel-layout" id="parameter-tab-layout" data-card-index="0">排版</button>
+                            <button class="parameter-tab tabs__item" type="button" role="tab" aria-selected="false" aria-controls="parameter-panel-visual" id="parameter-tab-visual" data-card-index="1" tabindex="-1">视觉</button>
+                            <button class="parameter-tab tabs__item" type="button" role="tab" aria-selected="false" aria-controls="parameter-panel-tuning" id="parameter-tab-tuning" data-card-index="2" tabindex="-1">微调</button>
                         </div>
 
                         <div class="folder-card card--current" id="parameter-panel-layout" role="tabpanel" aria-labelledby="parameter-tab-layout" data-card-index="0">
-                            <div class="folder-body space-y-4">
+                            <div class="folder-body card space-y-4">
                                 <div class="flex items-center justify-between text-sm">
                                     <label class="font-medium text-gray-500">纸张宽高</label>
                                     <div class="join">
-                                        <input id="param-paper-width" class="input input-bordered input-xs join-item w-16 text-center focus:outline-sage/50" value="1600" />
-                                        <div class="btn btn-disabled btn-xs join-item border-gray-300 bg-gray-50">×</div>
-                                        <input id="param-paper-height" class="input input-bordered input-xs join-item w-16 text-center focus:outline-sage/50" value="350" />
+                                        <input id="param-paper-width" class="field input input-bordered input-xs join-item w-16 text-center focus:outline-sage/50" value="1600" />
+                                        <div class="field-affix join-item" aria-hidden="true">×</div>
+                                        <input id="param-paper-height" class="field input input-bordered input-xs join-item w-16 text-center focus:outline-sage/50" value="350" />
                                     </div>
                                 </div>
                                 <div>
                                     <label class="mb-1 block text-xs text-gray-500">留白（上、下、左、右）</label>
                                     <div class="flex gap-1">
-                                        <input id="param-margin-top" type="number" class="input input-bordered input-xs w-full text-center" value="4" />
-                                        <input id="param-margin-bottom" type="number" class="input input-bordered input-xs w-full text-center" value="4" />
-                                        <input id="param-margin-left" type="number" class="input input-bordered input-xs w-full text-center" value="4" />
-                                        <input id="param-margin-right" type="number" class="input input-bordered input-xs w-full text-center" value="4" />
+                                        <input id="param-margin-top" type="number" class="field input input-bordered input-xs w-full text-center" value="4" />
+                                        <input id="param-margin-bottom" type="number" class="field input input-bordered input-xs w-full text-center" value="4" />
+                                        <input id="param-margin-left" type="number" class="field input input-bordered input-xs w-full text-center" value="4" />
+                                        <input id="param-margin-right" type="number" class="field input input-bordered input-xs w-full text-center" value="4" />
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-3 gap-2">
-                                    <div><label class="mb-0.5 block text-center text-[10px] text-gray-400">字号</label><input id="param-font-size" type="number" class="input input-bordered input-xs w-full text-center" value="14" /></div>
-                                    <div><label class="mb-0.5 block text-center text-[10px] text-gray-400">行距</label><input id="param-line-height" type="number" class="input input-bordered input-xs w-full text-center" value="20" /></div>
-                                    <div><label class="mb-0.5 block text-center text-[10px] text-gray-400">字距</label><input id="param-letter-spacing" type="number" class="input input-bordered input-xs w-full text-center" value="1.2" step="0.1" /></div>
+                                    <div><label class="mb-0.5 block text-center text-[10px] text-gray-400">字号</label><input id="param-font-size" type="number" class="field input input-bordered input-xs w-full text-center" value="14" /></div>
+                                    <div><label class="mb-0.5 block text-center text-[10px] text-gray-400">行距</label><input id="param-line-height" type="number" class="field input input-bordered input-xs w-full text-center" value="20" /></div>
+                                    <div><label class="mb-0.5 block text-center text-[10px] text-gray-400">字距</label><input id="param-letter-spacing" type="number" class="field input input-bordered input-xs w-full text-center" value="1.2" step="0.1" /></div>
                                 </div>
                             </div>
                         </div>
 
                         <div class="folder-card card--after" id="parameter-panel-visual" role="tabpanel" aria-labelledby="parameter-tab-visual" data-card-index="1" aria-hidden="true">
-                            <div class="folder-body space-y-6">
+                            <div class="folder-body card space-y-6">
                                 <div class="flex gap-4">
                                     <div class="flex flex-[2] flex-col gap-1.5">
                                         <label class="text-xs font-bold text-gray-500">手写字体文件</label>
-                                        <select id="param-font-file" class="select select-bordered select-sm w-full bg-gray-50/50 text-xs focus:outline-sage/50"><option>Glyph_1.ttf</option></select>
+                                        <select id="param-font-file" class="field select select-bordered select-sm w-full bg-gray-50/50 text-xs focus:outline-sage/50"><option>Glyph_1.ttf</option></select>
                                     </div>
                                     <div class="flex flex-1 flex-col gap-1.5">
                                         <label class="text-xs font-bold text-gray-500">生成倍率</label>
-                                        <select id="param-scale" class="select select-bordered select-sm w-full bg-gray-50/50 text-xs focus:outline-sage/50">
+                                        <select id="param-scale" class="field select select-bordered select-sm w-full bg-gray-50/50 text-xs focus:outline-sage/50">
                                             <option value="1">x1</option>
                                             <option value="2">x2</option>
                                             <option value="4" selected>x4</option>
@@ -259,7 +259,7 @@
                         </div>
 
                         <div class="folder-card card--after" id="parameter-panel-tuning" role="tabpanel" aria-labelledby="parameter-tab-tuning" data-card-index="2" aria-hidden="true">
-                            <div class="folder-body flex flex-col justify-between">
+                            <div class="folder-body card flex flex-col justify-between">
                                 <div class="mt-2 grid grid-cols-2 gap-x-6 gap-y-5">
                                     <div>
                                         <div class="mb-1 flex items-end justify-between"><label class="text-xs font-bold text-gray-500">行距随机性</label><span class="text-[10px] font-mono text-gray-400" id="value-line-spacing">1.1</span></div>
@@ -296,19 +296,19 @@
                 </div>
 
                 <div class="flex flex-1 flex-col gap-4 overflow-hidden">
-                    <div class="relative flex flex-[3] flex-col rounded-2xl border border-sage/40 bg-base-100 p-4 shadow-sm">
+                    <div class="card relative flex flex-[3] flex-col rounded-2xl border border-sage/40 bg-base-100 p-4 shadow-sm">
                         <h3 class="mb-2 text-sm font-bold text-gray-600">文本单次生成</h3>
                         <div class="flex h-full flex-1 gap-3">
-                            <textarea id="input-text-content" class="textarea textarea-bordered flex-1 resize-none bg-gray-50/50 text-sm focus:outline-sage/50" placeholder="在此输入需要生成手写字的文本..."></textarea>
+                            <textarea id="input-text-content" class="field textarea textarea-bordered flex-1 resize-none bg-gray-50/50 text-sm focus:outline-sage/50" placeholder="在此输入需要生成手写字的文本..."></textarea>
                             <!-- ✅ 生成按钮：加上 id="btn-generate-single" -->
-                            <button id="btn-generate-single" class="group flex h-full w-14 flex-col items-center justify-center gap-2 rounded-xl border-none bg-sage p-0 text-gray-800 shadow-sm hover:bg-[#aebb9d]">
+                            <button id="btn-generate-single" type="button" class="btn btn--primary group flex h-full w-14 flex-col items-center justify-center gap-2 rounded-xl border-none bg-sage p-0 text-gray-800 shadow-sm hover:bg-[#aebb9d]">
                                 <svg class="h-5 w-5 transform transition-transform group-hover:-translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                 <span class="vertical-text text-xs font-extrabold">生成</span>
                             </button>
                         </div>
                     </div>
 
-                    <div class="group relative flex h-[120px] flex-shrink-0 flex-col justify-center rounded-2xl border-2 border-dashed border-sage bg-[#f9fbf6] p-3.5 shadow-sm">
+                    <div class="card group relative flex h-[120px] flex-shrink-0 flex-col justify-center rounded-2xl border-2 border-dashed border-sage bg-[#f9fbf6] p-3.5 shadow-sm">
                         <div class="mb-2 flex items-center justify-between">
                             <h3 class="text-sm font-bold text-gray-700">批量图片 OCR</h3>
                             <div class="flex gap-4 text-xs text-gray-500">
@@ -318,12 +318,12 @@
                         </div>
                         <div class="mt-1 flex items-center gap-2">
                             <div class="join flex w-full flex-1 border border-sage/50 shadow-sm">
-                                <input id="input-ocr-folder" class="input input-sm join-item flex-1 bg-white focus:outline-none" placeholder="输入图片文件夹至此..." />
-                                    <button id="btn-browse-ocr-folder" type="button" class="btn btn-sm join-item border-none bg-sage/30 text-gray-700 hover:bg-sage">
+                                <input id="input-ocr-folder" class="field input input-sm join-item flex-1 bg-white focus:outline-none" placeholder="输入图片文件夹至此..." />
+                                    <button id="btn-browse-ocr-folder" type="button" class="btn btn--accent btn-sm join-item border-none bg-sage/30 text-gray-700 hover:bg-sage">
                                         浏览目录
                                     </button>
                             </div>
-                            <button id="btn-execute-ocr" class="btn btn-sm border-none bg-gray-700 px-6 text-white shadow-sm hover:bg-black">执行</button>
+                            <button id="btn-execute-ocr" type="button" class="btn btn--primary btn-sm border-none bg-gray-700 px-6 text-white shadow-sm hover:bg-black">执行</button>
                         </div>
                     </div>
                 </div>
@@ -340,7 +340,7 @@
                 </div>
                 <!-- 顶部工具栏放返回按钮 -->
                 <div class="config-toolbar" aria-label="终端控制">
-                        <button type="button" class="soft-button is-primary back-home-btn" id="btn-back-home">
+                        <button type="button" class="btn btn--sm soft-button is-primary back-home-btn" id="btn-back-home">
                         <!-- 加上了 mr-2 保证 SVG 和文字之间有适当间距 -->
                                 <svg class="h-5 w-5 transform transition-transform group-hover:-translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <!-- 这里对 d 属性的坐标进行了水平镜像，让箭头完美指向左侧 -->
@@ -361,7 +361,7 @@
             </style>
 
             <!-- 终端大黑框占位 -->
-            <div class="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-sage/40 bg-[#1e1e1e] p-4 shadow-inner">
+            <div class="card relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-sage/40 bg-[#1e1e1e] p-4 shadow-inner">
                     <div id="terminal-output" class="mt-8 flex-1 overflow-y-auto whitespace-pre-wrap font-mono text-sm text-gray-300 select-text" style="user-select: text; -webkit-user-select: text;">
                             等待任务开始……
                     </div>
@@ -378,22 +378,22 @@
                 </div>
 
                 <div class="config-toolbar" aria-label="配置管理">
-                    <input id="config-name-input" class="config-name" value="current configure" aria-label="当前配置名称" />
-                    <button type="button" class="soft-button px-6">加载配置</button>
-                    <button type="button" class="soft-button is-primary">保存配置</button>
+                    <input id="config-name-input" class="field config-name" value="current configure" aria-label="当前配置名称" />
+                    <button type="button" class="btn btn--sm soft-button px-6">加载配置</button>
+                    <button type="button" class="btn btn--sm soft-button is-primary">保存配置</button>
                 </div>
             </div>
 
             <div class="advanced-shell">
-                <div class="advanced-tabs" role="tablist" aria-label="高级配置分类">
-                    <button type="button" class="advanced-tab is-active" role="tab" aria-selected="true" data-advanced-target="handwriting">手写高级</button>
-                    <button type="button" class="advanced-tab" role="tab" aria-selected="false" data-advanced-target="ocr" tabindex="-1">OCR 识别</button>
-                    <button type="button" class="advanced-tab" role="tab" aria-selected="false" data-advanced-target="mechanisms" tabindex="-1">机制说明</button>
-                    <button type="button" class="advanced-tab" role="tab" aria-selected="false" data-advanced-target="theme" tabindex="-1">主题外观</button>
+                <div class="advanced-tabs tabs" role="tablist" aria-label="高级配置分类">
+                    <button type="button" class="advanced-tab tabs__item is-active" role="tab" aria-selected="true" aria-controls="advanced-panel-handwriting" id="advanced-tab-handwriting" data-advanced-target="handwriting">手写高级</button>
+                    <button type="button" class="advanced-tab tabs__item" role="tab" aria-selected="false" aria-controls="advanced-panel-ocr" id="advanced-tab-ocr" data-advanced-target="ocr" tabindex="-1">OCR 识别</button>
+                    <button type="button" class="advanced-tab tabs__item" role="tab" aria-selected="false" aria-controls="advanced-panel-mechanisms" id="advanced-tab-mechanisms" data-advanced-target="mechanisms" tabindex="-1">机制说明</button>
+                    <button type="button" class="advanced-tab tabs__item" role="tab" aria-selected="false" aria-controls="advanced-panel-theme" id="advanced-tab-theme" data-advanced-target="theme" tabindex="-1">主题外观</button>
                 </div>
 
                 <div class="advanced-content">
-                    <section class="advanced-panel is-active" data-advanced-panel="handwriting">
+                    <section class="advanced-panel is-active" id="advanced-panel-handwriting" aria-labelledby="advanced-tab-handwriting" data-advanced-panel="handwriting">
                         <article class="advanced-card">
                             <h2 class="advanced-card-title"><span class="card-icon">💧</span><span>墨迹质感</span></h2>
                             <p class="advanced-card-description">控制边缘晕染与笔压透明度，让生成结果更接近真实墨迹。</p>
@@ -404,8 +404,8 @@
                                         <div class="setting-help">限制随机晕染强度的最小值与最大值</div>
                                     </div>
                                     <div class="range-pair">
-                                        <span>min</span><input id="param-ink-bleed-min" type="number" value="0.1" min="0" max="1" step="0.1" />
-                                        <span>max</span><input id="param-ink-bleed-max" type="number" value="0.6" min="0" max="1" step="0.1" />
+                                        <span>min</span><input id="param-ink-bleed-min" class="field" type="number" value="0.1" min="0" max="1" step="0.1" />
+                                        <span>max</span><input id="param-ink-bleed-max" class="field" type="number" value="0.6" min="0" max="1" step="0.1" />
                                     </div>
                                 </div>
                                 <div class="setting-row">
@@ -414,8 +414,8 @@
                                         <div class="setting-help">模拟落笔力度变化造成的墨色深浅</div>
                                     </div>
                                     <div class="range-pair">
-                                        <span>min</span><input id="param-pressure-min" type="number" value="0.9" min="0" max="1" step="0.05" />
-                                        <span>max</span><input id="param-pressure-max" type="number" value="1.0" min="0" max="1" step="0.05" />
+                                        <span>min</span><input id="param-pressure-min" class="field" type="number" value="0.9" min="0" max="1" step="0.05" />
+                                        <span>max</span><input id="param-pressure-max" class="field" type="number" value="1.0" min="0" max="1" step="0.05" />
                                     </div>
                                 </div>
                             </div>
@@ -472,7 +472,7 @@
                                         <div class="setting-label">字形随机变体数量</div>
                                         <div class="setting-help">同一字符预生成的随机样式数量；数量越大，重复感越低。</div>
                                     </div>
-                                    <select id="param-glyph-variants" class="select select-bordered select-sm w-36">
+                                    <select id="param-glyph-variants" class="field select select-bordered select-sm w-36">
                                         <option value="1">1（最快）</option>
                                         <option value="2">2</option>
                                         <option value="4" selected>4（推荐）</option>
@@ -485,7 +485,7 @@
                                         <div class="setting-label">公式线条抗锯齿</div>
                                         <div class="setting-help">影响分数线、根号和矩阵线条的平滑度与生成速度。</div>
                                     </div>
-                                    <select id="param-formula-supersample" class="select select-bordered select-sm w-36">
+                                    <select id="param-formula-supersample" class="field select select-bordered select-sm w-36">
                                         <option value="2">2×（快速）</option>
                                         <option value="4" selected>4×（推荐）</option>
                                         <option value="6">6×（精细）</option>
@@ -495,7 +495,7 @@
                         </article>
                     </section>
 
-                    <section class="advanced-panel" data-advanced-panel="ocr" aria-hidden="true">
+                    <section class="advanced-panel" id="advanced-panel-ocr" aria-labelledby="advanced-tab-ocr" data-advanced-panel="ocr" aria-hidden="true">
                         <article class="advanced-card">
                             <h2 class="advanced-card-title"><span class="card-icon">🔎</span><span>输入与文字识别</span></h2>
                             <p class="advanced-card-description">控制送入 OCR 模型前的图像处理，以及低置信文本的过滤强度。</p>
@@ -505,7 +505,7 @@
                                         <div class="setting-label">图像增强方式</div>
                                         <div class="setting-help">创作大厅的“图像增强”开关开启时使用。普通截图优先选锐化。</div>
                                     </div>
-                                    <select id="param-ocr-enhance-mode" class="select select-bordered select-sm w-44">
+                                    <select id="param-ocr-enhance-mode" class="field select select-bordered select-sm w-44">
                                         <option value="unsharp" selected>边缘锐化（推荐）</option>
                                         <option value="contrast">局部对比度增强</option>
                                         <option value="adaptive_threshold">自适应二值化</option>
@@ -571,20 +571,20 @@
                         </article>
                     </section>
 
-                    <section class="advanced-panel mechanism-panel" data-advanced-panel="mechanisms" aria-hidden="true">
+                    <section class="advanced-panel mechanism-panel" id="advanced-panel-mechanisms" aria-labelledby="advanced-tab-mechanisms" data-advanced-panel="mechanisms" aria-hidden="true">
                         <article class="advanced-card">
                             <h2 class="advanced-card-title"><span class="card-icon">📖</span><span>机制说明</span></h2>
                             <p class="advanced-card-description">查看批处理、字体变体和参数换算机制，便于理解软件在后台做了什么。</p>
                             <div class="mechanism-action-grid">
-                                <button class="mechanism-action" data-modal-trigger="delete-mechanism">
+                                <button type="button" class="mechanism-action" data-modal-trigger="delete-mechanism">
                                     <span class="mechanism-action-icon">🗂️</span>
                                     <span><strong>批处理整理</strong><small>源图片、工作区与输出目录</small></span>
                                 </button>
-                                <button class="mechanism-action" data-modal-trigger="glyph-mechanism">
+                                <button type="button" class="mechanism-action" data-modal-trigger="glyph-mechanism">
                                     <span class="mechanism-action-icon">🔤</span>
                                     <span><strong>多字形机制</strong><small>主字体与 Writer 变体目录</small></span>
                                 </button>
-                                <button class="mechanism-action" data-modal-trigger="parameter-mechanism">
+                                <button type="button" class="mechanism-action" data-modal-trigger="parameter-mechanism">
                                     <span class="mechanism-action-icon">📐</span>
                                     <span><strong>参数换算</strong><small>界面数值与最终像素关系</small></span>
                                 </button>
@@ -612,15 +612,15 @@
                     </section>
 
                     <!-- 主题外观：语义令牌 + 主题族 + 明暗模式 -->
-                    <section class="advanced-panel theme-panel" data-advanced-panel="theme" aria-hidden="true">
+                    <section class="advanced-panel theme-panel" id="advanced-panel-theme" aria-labelledby="advanced-tab-theme" data-advanced-panel="theme" aria-hidden="true">
                         <article class="advanced-card theme-card">
                             <h2 class="advanced-card-title"><span class="card-icon">🌓</span><span>外观模式</span></h2>
                             <p class="advanced-card-description">主题色与明暗模式分离。切换模式时会自动选择同一主题族对应的浅色或深色版本。</p>
 
-                            <div class="theme-mode-switch" role="radiogroup" aria-label="外观模式">
-                                <button type="button" class="theme-mode-button" data-theme-mode="system" role="radio" aria-checked="false">跟随系统</button>
-                                <button type="button" class="theme-mode-button" data-theme-mode="light" role="radio" aria-checked="true">浅色</button>
-                                <button type="button" class="theme-mode-button" data-theme-mode="dark" role="radio" aria-checked="false">深色</button>
+                            <div class="theme-mode-switch segmented" role="radiogroup" aria-label="外观模式">
+                                <button type="button" class="theme-mode-button segmented__item" data-theme-mode="system" role="radio" aria-checked="false">跟随系统</button>
+                                <button type="button" class="theme-mode-button segmented__item" data-theme-mode="light" role="radio" aria-checked="true">浅色</button>
+                                <button type="button" class="theme-mode-button segmented__item" data-theme-mode="dark" role="radio" aria-checked="false">深色</button>
                             </div>
 
                             <div class="theme-section-heading">
@@ -629,49 +629,49 @@
                             </div>
 
                             <div class="theme-preset-grid" aria-label="主题预设">
-                                <button type="button" class="theme-preset-btn" data-theme-preset="sage">
+                                <button type="button" class="theme-preset-btn card card--interactive" data-theme-preset="sage">
                                     <span class="theme-preset-swatches" aria-hidden="true">
                                         <i style="--swatch:#f4f6f2"></i><i style="--swatch:#ffffff"></i><i style="--swatch:#78916c"></i>
                                     </span>
                                     <span class="theme-preset-meta"><strong>雾松绿</strong><small>温和、专注</small></span>
                                 </button>
-                                <button type="button" class="theme-preset-btn" data-theme-preset="blue">
+                                <button type="button" class="theme-preset-btn card card--interactive" data-theme-preset="blue">
                                     <span class="theme-preset-swatches" aria-hidden="true">
                                         <i style="--swatch:#f4f7fc"></i><i style="--swatch:#ffffff"></i><i style="--swatch:#5b7cfa"></i>
                                     </span>
                                     <span class="theme-preset-meta"><strong>云端蓝</strong><small>清爽、现代</small></span>
                                 </button>
-                                <button type="button" class="theme-preset-btn" data-theme-preset="sand">
+                                <button type="button" class="theme-preset-btn card card--interactive" data-theme-preset="sand">
                                     <span class="theme-preset-swatches" aria-hidden="true">
                                         <i style="--swatch:#f7f3ec"></i><i style="--swatch:#fffdf9"></i><i style="--swatch:#b7793f"></i>
                                     </span>
                                     <span class="theme-preset-meta"><strong>暖砂金</strong><small>温暖、纸感</small></span>
                                 </button>
-                                <button type="button" class="theme-preset-btn" data-theme-preset="rose">
+                                <button type="button" class="theme-preset-btn card card--interactive" data-theme-preset="rose">
                                     <span class="theme-preset-swatches" aria-hidden="true">
                                         <i style="--swatch:#fbf5f7"></i><i style="--swatch:#ffffff"></i><i style="--swatch:#c45f7c"></i>
                                     </span>
                                     <span class="theme-preset-meta"><strong>柔雾玫瑰</strong><small>柔和、细腻</small></span>
                                 </button>
-                                <button type="button" class="theme-preset-btn" data-theme-preset="graphite">
+                                <button type="button" class="theme-preset-btn card card--interactive" data-theme-preset="graphite">
                                     <span class="theme-preset-swatches" aria-hidden="true">
                                         <i style="--swatch:#f2f4f7"></i><i style="--swatch:#ffffff"></i><i style="--swatch:#667085"></i>
                                     </span>
                                     <span class="theme-preset-meta"><strong>石墨灰</strong><small>克制、专业</small></span>
                                 </button>
-                                <button type="button" class="theme-preset-btn" data-theme-preset="violet">
+                                <button type="button" class="theme-preset-btn card card--interactive" data-theme-preset="violet">
                                     <span class="theme-preset-swatches" aria-hidden="true">
                                         <i style="--swatch:#f7f5fb"></i><i style="--swatch:#ffffff"></i><i style="--swatch:#8b6ccf"></i>
                                     </span>
                                     <span class="theme-preset-meta"><strong>暮光紫</strong><small>创意、雅致</small></span>
                                 </button>
-                                <button type="button" class="theme-preset-btn" data-theme-preset="teal">
+                                <button type="button" class="theme-preset-btn card card--interactive" data-theme-preset="teal">
                                     <span class="theme-preset-swatches" aria-hidden="true">
                                         <i style="--swatch:#f0f8f7"></i><i style="--swatch:#ffffff"></i><i style="--swatch:#2f8f83"></i>
                                     </span>
                                     <span class="theme-preset-meta"><strong>海盐青</strong><small>清透、沉静</small></span>
                                 </button>
-                                <button type="button" class="theme-preset-btn" data-theme-preset="orange">
+                                <button type="button" class="theme-preset-btn card card--interactive" data-theme-preset="orange">
                                     <span class="theme-preset-swatches" aria-hidden="true">
                                         <i style="--swatch:#fbf5ef"></i><i style="--swatch:#fffdf9"></i><i style="--swatch:#d66a32"></i>
                                     </span>
@@ -685,17 +685,17 @@
                             <p class="advanced-card-description">只需要定义背景、面板和强调色，其余文本、边框、悬停与阴影会根据对比度自动生成。</p>
 
                             <div class="theme-custom-grid">
-                                <label class="theme-color-field">
+                                <label class="theme-color-field card">
                                     <span class="theme-color-preview" id="preview-bg"></span>
                                     <span><strong>应用背景</strong><small>窗口最底层颜色</small></span>
                                     <input type="color" id="picker-bg" value="#f4f6f2" aria-label="应用背景色">
                                 </label>
-                                <label class="theme-color-field">
+                                <label class="theme-color-field card">
                                     <span class="theme-color-preview" id="preview-surface"></span>
                                     <span><strong>面板背景</strong><small>卡片与输入区域</small></span>
                                     <input type="color" id="picker-surface" value="#ffffff" aria-label="面板背景色">
                                 </label>
-                                <label class="theme-color-field">
+                                <label class="theme-color-field card">
                                     <span class="theme-color-preview" id="preview-accent"></span>
                                     <span><strong>强调颜色</strong><small>按钮、选中与焦点</small></span>
                                     <input type="color" id="picker-accent" value="#78916c" aria-label="强调颜色">
@@ -714,7 +714,7 @@
                                     <div class="theme-preview-copy"></div>
                                     <div class="theme-preview-card">
                                         <span></span><span></span>
-                                        <button type="button" tabindex="-1">主要操作</button>
+                                        <button type="button" class="btn btn--primary btn--sm" tabindex="-1">主要操作</button>
                                     </div>
                                 </div>
                             </div>
@@ -724,7 +724,7 @@
                                     <strong id="theme-status">当前主题：雾松绿 · 浅色</strong>
                                     <span>设置会自动保存在本机，下次启动继续使用。</span>
                                 </div>
-                                <button type="button" class="soft-button" id="theme-reset">恢复默认</button>
+                                <button type="button" class="btn btn--sm soft-button" id="theme-reset">恢复默认</button>
                             </div>
                         </article>
                     </section>
@@ -744,7 +744,7 @@
                     <p class="page-description">选择用于解析图片的 AI 模型。更大的模型精度更高，但需要更多的显存和计算时间。</p>
                 </div>
                 <div class="config-toolbar" aria-label="模型控制">
-                    <button type="button" class="soft-button is-primary px-6">应用模型设置</button>
+                    <button type="button" class="btn btn--sm soft-button is-primary px-6">应用模型设置</button>
                 </div>
             </div>
 
@@ -760,7 +760,7 @@
                             <!-- OCR 模型 -->
                             <div class="flex flex-col gap-2">
                                 <label class="setting-label">基础 OCR 模型</label>
-                                <select id="model-ocr" class="select select-bordered select-sm w-full focus:outline-none" style="background-color: var(--app-input-bg); border-color: var(--app-border); color: var(--app-text);">
+                                <select id="model-ocr" class="field select select-bordered select-sm w-full focus:outline-none" style="background-color: var(--app-input-bg); border-color: var(--app-border); color: var(--app-text);">
                                     <option value="PP-OCRv5_mobile" selected>PP-OCRv5_mobile (轻量/极速)</option>
                                     <option value="PP-OCRv5_server">PP-OCRv5_server (高精度/需高显存)</option>
                                 </select>
@@ -769,7 +769,7 @@
                             <!-- 排版模型 -->
                             <div class="flex flex-col gap-2">
                                 <label class="setting-label mt-2">版面分析模型 (Layout)</label>
-                                <select id="model-layout" class="select select-bordered select-sm w-full focus:outline-none" style="background-color: var(--app-input-bg); border-color: var(--app-border); color: var(--app-text);">
+                                <select id="model-layout" class="field select select-bordered select-sm w-full focus:outline-none" style="background-color: var(--app-input-bg); border-color: var(--app-border); color: var(--app-text);">
                                     <option value="PP-DocLayout-S_infer">PP-DocLayout-S (小型)</option>
                                     <option value="PP-DocLayout-L_infer" selected>PP-DocLayout-L (大型)</option>
                                     <option value="PP-DocLayout_plus-L">PP-DocLayout_plus-L (增强版)</option>
@@ -781,7 +781,7 @@
                             <!-- 公式模型 -->
                             <div class="flex flex-col gap-2">
                                 <label class="setting-label mt-2">数学公式模型 (Formula)</label>
-                                <select id="model-formula" class="select select-bordered select-sm w-full focus:outline-none" style="background-color: var(--app-input-bg); border-color: var(--app-border); color: var(--app-text);">
+                                <select id="model-formula" class="field select select-bordered select-sm w-full focus:outline-none" style="background-color: var(--app-input-bg); border-color: var(--app-border); color: var(--app-text);">
                                     <option value="PP-FormulaNet-S_infer">PP-FormulaNet-S</option>
                                     <option value="PP-FormulaNet-L_infer">PP-FormulaNet-L</option>
                                     <option value="PP-FormulaNet_plus-S_infer">PP-FormulaNet_plus-S</option>
@@ -833,10 +833,10 @@
 
     <!-- 自定义模态框（用于显示机制说明） -->
     <div id="mechanismModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" hidden>
-        <div class="modal-card">
+        <div class="modal-card card">
             <div class="modal-header">
                 <h2 id="modal-title" class="modal-title">机制说明</h2>
-                <button class="modal-close-btn" data-modal-close aria-label="关闭弹窗">✕</button>
+                <button type="button" class="modal-close-btn icon-btn icon-btn--ghost" data-modal-close aria-label="关闭弹窗">✕</button>
             </div>
             <div id="modal-body" class="modal-body">
                 <!-- 内容由 JavaScript 动态填充 -->

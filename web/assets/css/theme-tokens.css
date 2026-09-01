@@ -1,5 +1,38 @@
 :root {
     color-scheme: light;
+
+    /* Compatibility bridge to shared design-system semantic tokens. */
+    --color-bg: var(--app-bg);
+    --color-bg-rgb: var(--app-bg-rgb);
+    --color-surface: var(--app-surface);
+    --color-surface-rgb: var(--app-surface-rgb);
+    --color-surface-muted: var(--app-surface-muted);
+    --color-surface-raised: var(--app-surface-raised);
+    --color-sidebar: var(--app-sidebar);
+    --color-input-bg: var(--app-input-bg);
+    --color-text: var(--app-text);
+    --color-text-muted: var(--app-text-muted);
+    --color-text-subtle: var(--app-text-subtle);
+    --color-border: var(--app-border);
+    --color-border-strong: var(--app-border-strong);
+    --color-accent: var(--app-accent);
+    --color-accent-rgb: var(--app-accent-rgb);
+    --color-accent-hover: var(--app-accent-hover);
+    --color-accent-soft: var(--app-accent-soft);
+    --color-accent-softer: var(--app-accent-softer);
+    --color-on-accent: var(--app-on-accent);
+    --color-focus-ring: var(--app-focus);
+    --color-overlay: var(--app-overlay);
+    --color-code-bg: var(--app-code-bg);
+    --color-danger: #ff3b30;
+    --radius-sm: var(--app-radius-sm);
+    --radius-md: var(--app-radius-md);
+    --radius-lg: var(--app-radius-lg);
+    --shadow-sm: var(--app-shadow-sm);
+    --shadow-md: var(--app-shadow-md);
+    --shadow-lg: var(--app-shadow-lg);
+    --opacity-disabled: 0.42;
+    --press-scale: 0.98;
     --app-bg: #f4f6f2;
     --app-bg-rgb: 244 246 242;
     --app-surface: #ffffff;

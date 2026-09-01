@@ -28,7 +28,7 @@
     min-height: 42px;
     padding: 0 12px;
     border: 1px solid transparent;
-    border-radius: 11px;
+    border-radius: var(--radius-md);
     color: var(--app-text-muted);
     font-size: 14px;
     font-weight: 650;
@@ -39,7 +39,11 @@
     color: var(--app-text);
     background: var(--app-accent-softer);
 }
-.sidebar-link:active { transform: scale(0.985); }
+.sidebar-link:active { transform: scale(var(--press-scale)); }
+.sidebar-link:focus-visible {
+    outline: 2px solid var(--app-focus);
+    outline-offset: 2px;
+}
 .sidebar-link.is-active {
     color: var(--app-text);
     background: var(--app-accent-soft);

@@ -44,6 +44,10 @@ body [class*="bg-\[\#1e1e1e\]"] { background-color: #111418 !important; }
 }
 #btn-execute-ocr { background: var(--app-text) !important; color: var(--app-bg) !important; }
 #btn-execute-ocr:hover { opacity: .88; }
+#btn-browse-ocr-folder:active { transform: scale(var(--press-scale)); }
+#btn-execute-ocr:active { transform: scale(var(--press-scale)); }
+#btn-generate-single:active { transform: scale(var(--press-scale)); }
+#btn-generate-single:focus-visible { outline: 2px solid var(--app-focus); outline-offset: 2px; }
 
 :root[data-color-scheme="dark"] .theme-preset-swatches { border-color: rgb(255 255 255 / .10); }
 :root[data-color-scheme="dark"] body [class*="bg-\[\#1e1e1e\]"] { background-color: #0d1014 !important; }
@@ -60,8 +64,9 @@ select {
 select.select {
     -webkit-appearance: none;
     appearance: none;
-    border-radius: 10px !important;
+    border-radius: var(--radius-sm) !important;
     padding-right: 2.35rem !important;
+    line-height: 1.2 !important;
     border-color: var(--app-border) !important;
     background-color: var(--app-input-bg) !important;
     background-image:
@@ -94,14 +99,14 @@ select.select option:checked {
     color: var(--app-text);
 }
 select.select:disabled {
-    opacity: 0.58;
+    opacity: var(--opacity-disabled);
     background-color: var(--app-surface-muted) !important;
     color: var(--app-text-subtle) !important;
 }
 
 .source-cleanup-option code {
     padding: 1px 5px;
-    border-radius: 5px;
+    border-radius: var(--radius-xs);
     background: var(--app-code-bg);
     color: var(--app-text-muted);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
