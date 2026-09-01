@@ -625,6 +625,13 @@
   box-shadow: var(--card-shadow, var(--shadow-sm));
 }
 
+/* 虚线边缘卡片（上传 / 拖放区等“待填入”语义）。
+ * 默认跟随主题描边（亮色=深线，暗色=浅线），保证随主题切换自动适应；
+ * 需要强调色可用 --card-dashed-color 覆写。 */
+.card--dashed {
+  --card-border: 2px dashed var(--card-dashed-color, var(--color-border-strong));
+}
+
 /* 可点击 / 可选择卡片：内容布局仍由业务组件决定。 */
 .card--interactive {
   cursor: pointer;

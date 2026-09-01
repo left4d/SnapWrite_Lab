@@ -9,6 +9,7 @@ ocr_temp/
 models/
 ttf_library/
 /dist/
+/dist-publish/
 *.log
 .DS_Store
 Thumbs.db
