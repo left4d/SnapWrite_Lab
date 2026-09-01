@@ -142,6 +142,6 @@ python main.py
 python scripts/run_checks.py
 ```
 
-目前字体和多字形字体文件比较少，Glyph_1.ttf和Glyph_2.ttf实际上是同一个字体，寻找风格相近的字体比较麻烦，之后不定期更新
+目前字体和多字形字体文件比较少，之后不定期更新
 
 **Enjoy handwriting!** 
