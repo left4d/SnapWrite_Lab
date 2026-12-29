@@ -8,7 +8,7 @@ class DualTrackFlowStage(BaseStage):
     """职责：排序、分行，修改 layout_info（不改动坐标和文字内容）。"""
 
     def process(self, context: DocumentContext) -> DocumentContext:
-        context.merged_blocks = build_dual_track_flow(context.merged_blocks)
+        context.merged_blocks = build_dual_track_flow(context.merged_blocks + context.tables)
         return context
 
 

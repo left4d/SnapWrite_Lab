@@ -29,7 +29,10 @@ def _collect_page_items(blocks):
     """
     page_items = {}
     for block in blocks:
-        if block.is_formula:
+        if getattr(block, "content_type", None) == "table":
+            for page, image, x, y in getattr(block, "placements", ()):
+                page_items.setdefault(page, []).append((image, x, y))
+        elif block.is_formula:
             _append_formula_item(page_items, block)
         elif block.is_text:
             for char_info in block.chars_positions:

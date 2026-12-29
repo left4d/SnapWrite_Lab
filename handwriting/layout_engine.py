@@ -50,6 +50,12 @@ class LayoutEngine:
             is_new_paragraph = getattr(block, 'is_new_paragraph', False)
             is_display_formula = getattr(block, 'is_display_formula', False)
 
+            if getattr(block, "content_type", None) == "table" and hasattr(block, "place"):
+                current_y, current_page = self._flush_line(line_buffer, current_y, current_page)
+                current_y, current_page = block.place(self, current_y, current_page)
+                current_x = self.margin_left
+                continue
+
             if is_new_paragraph:
                 current_y, current_page = self._flush_line(line_buffer, current_y, current_page)
                 current_y += self.default_line_spacing * 0.8

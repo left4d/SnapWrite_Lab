@@ -142,7 +142,7 @@ class LayoutFormulaPipeline(FormulaCropMixin, FormulaResultMixin):
 
         # 防御性再跑一次 OCR 后处理：
         # 避免旧 OCR JSON 中数学碎片仍是 text，导致 FormulaRec 完全拿不到公式候选。
-        blocks = postprocess_ocr_blocks(blocks)
+        blocks = postprocess_ocr_blocks([b for b in blocks if b.content_type != "table"])
 
         text_boxes = []
         ocr_formula_blocks = []

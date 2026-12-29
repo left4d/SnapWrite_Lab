@@ -11,7 +11,7 @@ function field(id, value = '', checked = undefined, finalColor = undefined) {
         value,
         dataset: {},
         classList: {add() {}, remove() {}},
-        addEventListener() {},
+        addEventListener(name, handler) { this[name] = handler; },
         innerHTML: '',
         disabled: false,
     };
@@ -100,6 +100,12 @@ assert.strictEqual(params.cleanup_source_images, false);
 assert.strictEqual(window.collectAllParams, window.SnapWrite.params.collectAll);
 
 const html = fs.readFileSync(path.resolve(__dirname, '..', 'web', 'index.html'), 'utf8');
+const handwritingPanel = html.slice(html.indexOf('id="advanced-panel-handwriting"'), html.indexOf('id="advanced-panel-ocr"'));
+for (const id of ['ai-url', 'ai-model', 'ai-key', 'ai-anthropic']) {
+    assert.ok(handwritingPanel.includes('id="' + id + '"'));
+}
+const componentCss = fs.readFileSync(path.resolve(web, '../css/theme-components.css'), 'utf8');
+assert.match(componentCss, /#btn-ai-ocr, #ai-send\s*\{[^}]*var\(--app-accent\)[^}]*var\(--app-on-accent\)/);
 const themeManager = fs.readFileSync(path.join(web, 'modules', 'theme-manager.js'), 'utf8');
 const themeCss = fs.readFileSync(path.resolve(__dirname, '..', 'web', 'assets', 'css', 'theme-components.css'), 'utf8');
 assert.strictEqual((html.match(/data-theme-preset=/g) || []).length, 8);
@@ -134,7 +140,48 @@ assert.ok(splashHtml.includes('startup-progress-bar'));
 assert.ok(splashJs.includes('SnapWriteSplash'));
 assert.ok(splashCss.includes('.startup-card'));
 
-window.SnapWrite.backend.call('echo', 'ok').then((value) => {
+async function checkOcrActions() {
+    const calls = [];
+    window.pywebview.api.execute_batch_ocr = payload => {
+        calls.push(payload);
+        return {status: 'started'};
+    };
+    document.querySelector = () => null;
+    const local = field('btn-execute-ocr');
+    const ai = field('btn-ai-ocr');
+    const dialog = field('ai-dialog');
+    dialog.showModal = () => { dialog.open = true; };
+    dialog.close = () => { dialog.open = false; };
+    const form = field('ai-confirm');
+    field('ai-summary');
+    field('ai-anthropic', '', true);
+    field('input-ocr-folder', 'images');
+    const address = field('ai-url');
+    let focused = false;
+    address.focus = () => { focused = true; };
+    field('advanced-tab-handwriting').click = () => {};
+    field('ai-settings').scrollIntoView = () => {};
+    field('ai-model', 'vision');
+    field('ai-key', 'test-key');
+    window.SnapWrite.ocrActions.bind();
+    ai.click();
+    assert.ok(focused);
+    assert.strictEqual(dialog.open, false);
+    address.value = 'https://example.com/v1';
+    ai.click();
+    assert.strictEqual(dialog.open, true);
+    assert.strictEqual(calls.length, 0);
+    form.submit({preventDefault() {}, currentTarget: form});
+    await local.click();
+    assert.strictEqual(dialog.open, false);
+    assert.deepStrictEqual(calls[0].ai_ocr, {
+        protocol: 'anthropic', url: 'https://example.com/v1', model: 'vision', api_key: 'test-key',
+    });
+    assert.strictEqual(calls[1].ai_ocr, undefined);
+    assert.ok(!JSON.stringify(window.collectAllParams()).includes('test-key'));
+}
+
+checkOcrActions().then(() => window.SnapWrite.backend.call('echo', 'ok')).then((value) => {
     assert.strictEqual(value, 'ok');
     console.log('[ok] frontend parameter and backend client smoke test');
 }).catch((error) => {

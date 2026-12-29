@@ -29,6 +29,12 @@ class BatchOcrService:
         if not source_folder:
             raise ValueError("未提供图片目录")
 
+        params = dict(params)
+        ai = None
+        if "ai_ocr" in params:
+            from .ai_ocr import VisionClient
+            ai = VisionClient(params.pop("ai_ocr"))
+
         self.paths.ensure_runtime_dirs()
         log("====================================", "info")
         log("启动批量 OCR 与手写生成管线...", "success")
@@ -75,6 +81,19 @@ class BatchOcrService:
         self._reset_directory(self.paths.ocr_dir)
         self.paths.outputs_dir.mkdir(parents=True, exist_ok=True)
 
+        if ai:
+            log("开始 AI 识别，跳过本地 OCR、公式和版面模型。", "info")
+            for index, image in enumerate(images, 1):
+                log(f"AI 正在识别 {image.name}（{index}/{len(images)}）", "info")
+                try:
+                    ai.recognize(image, self.paths.ocr_dir / f"{image.stem}_sum.json")
+                except ValueError as exc:
+                    raise ValueError(f"{image.name} 识别失败：{exc}") from None
+        else:
+            self._run_local(params, log)
+        self._render(params, log)
+
+    def _run_local(self, params: Mapping[str, Any], log: LogCallback) -> None:
         # Importing paddlex is expensive.  Keep it out of desktop startup and
         # apply dependency guards only when the user actually starts OCR.
         from app.bootstrap import patch_paddlex_dependency_guards
@@ -167,7 +186,9 @@ class BatchOcrService:
                 str(self.paths.ocr_dir),
                 log=lambda message: log(message, "success"),
             )
-        log("融合完成，开始生成手写图片...", "info")
+
+    def _render(self, params: Mapping[str, Any], log: LogCallback) -> None:
+        log("识别完成，开始生成手写图片...", "info")
         log(
             f"视觉参数：全局斜体={float(params.get('default_global_slant_sigma', 0.0)):.3f}，"
             f"基线波浪={float(params.get('default_baseline_wave_amp_sigma', 0.0)):.2f}，"

@@ -215,7 +215,10 @@ class BlockFactory:
         is_display_formula = layout_info.get("is_display_formula", False)
         line_id = layout_info.get("line_id", -1)
 
-        if content_type == "formula":
+        if content_type == "table" and block_info.get("metadata", {}).get("rows"):
+            from .table import TableBlock
+            block = TableBlock(b_id, block_info["metadata"]["rows"], hw_params)
+        elif content_type == "formula":
             block = FormulaBlock(
                 b_id,
                 block_info.get("content", ""),

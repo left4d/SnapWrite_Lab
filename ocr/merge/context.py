@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from typing import Callable, List, Optional
 from common.common_utils import load_blocks_json, write_blocks_json
 from common.schemas import Block
+from ocr.tables import separate_tables
 from common.text_fixer import apply_text_regex, repair_latex, math_text_parser_check
 from common.geometry_utils import deduplicate_consecutive_blocks
 
@@ -17,6 +18,7 @@ class DocumentContext:
     ocr_blocks: List[Block] = field(default_factory=list)
     merged_blocks: List[Block] = field(default_factory=list)
     log: Optional[Callable[[str], None]] = None
+    tables: List[Block] = field(default_factory=list)
 
     @property
     def layout_path(self) -> str:
@@ -65,6 +67,8 @@ class DataLoaderStage(BaseStage):
 
         context.layout_blocks = load_blocks_json(context.layout_path)
         context.ocr_blocks = load_blocks_json(context.ocr_path)
+        context.ocr_blocks, context.layout_blocks, context.tables = separate_tables(
+            context.ocr_blocks, context.layout_blocks)
         return context
 
 

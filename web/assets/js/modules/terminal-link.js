@@ -36,15 +36,8 @@
     const app = global.HandwriteApp = global.HandwriteApp || {};
     app.modules = app.modules || {};
     app.modules.initTerminalLink = function() {
-        const executeButton = document.getElementById("btn-execute-ocr");
         const backButton = document.getElementById("btn-back-home");
 
-        if (executeButton) {
-            executeButton.addEventListener("click", () => {
-                // 这里可以额外触发 OCR 任务（目前只做跳转）
-                openPage("terminal");
-            });
-        }
         if (backButton) {
             backButton.addEventListener("click", () => openPage("home"));
         }

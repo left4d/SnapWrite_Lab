@@ -44,6 +44,12 @@ body [class*="bg-\[\#1e1e1e\]"] { background-color: #111418 !important; }
 }
 #btn-execute-ocr { background: var(--app-text) !important; color: var(--app-bg) !important; }
 #btn-execute-ocr:hover { opacity: .88; }
+#btn-ai-ocr, #ai-send {
+    background: var(--app-accent) !important;
+    border-color: transparent !important;
+    color: var(--app-on-accent) !important;
+}
+#btn-ai-ocr:hover, #ai-send:hover { background: var(--app-accent-hover) !important; }
 #btn-browse-ocr-folder:active { transform: scale(var(--press-scale)); }
 #btn-execute-ocr:active { transform: scale(var(--press-scale)); }
 #btn-generate-single:active { transform: scale(var(--press-scale)); }

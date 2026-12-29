@@ -1,3 +1,23 @@
+#ai-dialog {
+    margin: auto;
+    width: min(460px, 92vw);
+    max-height: 90vh;
+    padding: 24px;
+    border: 1px solid var(--app-border);
+    border-radius: var(--radius-xl);
+    color: var(--app-text);
+    background: var(--app-surface);
+    box-shadow: var(--app-shadow-lg);
+}
+#ai-dialog::backdrop { background: var(--app-overlay); }
+#ai-form, #ai-confirm { display: grid; gap: 14px; font-size: 13px; }
+#ai-confirm h2 { font-size: 18px; }
+#ai-confirm p { color: var(--app-text-muted); line-height: 1.6; }
+#ai-summary { white-space: pre-line; overflow-wrap: anywhere; }
+#ai-form input[type="radio"] { accent-color: var(--app-accent); }
+#ai-form fieldset label { display: inline-block; margin: 6px 10px 0 0; cursor: pointer; }
+#ai-form .field { display: block; width: 100%; margin-top: 5px; }
+
 /* 模态框 */
 .modal-overlay {
     position: fixed;

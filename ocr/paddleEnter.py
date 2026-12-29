@@ -11,6 +11,7 @@ from common.common_utils import collect_image_files, output_json_path_for_image
 from common.image_processor import ImageProcessor
 from ocr.model_manager import model_manager
 from ocr.adapter import OcrAdapter
+from .tables import extract_grids
 from .ocr_config import *
 from .ocr_signals import *
 from .mixed_formula import *
@@ -46,7 +47,8 @@ def ocr_single_image(ocr, image_path, output_json_path, merge_breaks=True, enhan
             result = ocr.predict(img)
 
         blocks = OcrAdapter.parse(result)
-        blocks = postprocess_ocr_blocks(blocks)
+        blocks, tables = extract_grids(img, blocks)
+        blocks = postprocess_ocr_blocks(blocks) + tables
         merged_text = merge_blocks_to_text(blocks, merge_breaks=merge_breaks)
 
         output_dir = os.path.dirname(output_json_path)

@@ -323,7 +323,8 @@
                                         浏览目录
                                     </button>
                             </div>
-                            <button id="btn-execute-ocr" type="button" class="btn btn--primary btn-sm border-none bg-gray-700 px-6 text-white shadow-sm hover:bg-black">执行</button>
+                            <button id="btn-execute-ocr" type="button" class="btn btn--primary btn-sm border-none bg-gray-700 text-white shadow-sm hover:bg-black">本地识别</button>
+                            <button id="btn-ai-ocr" type="button" class="btn btn--accent btn-sm">AI 识别</button>
                         </div>
                     </div>
                 </div>
@@ -394,6 +395,26 @@
 
                 <div class="advanced-content">
                     <section class="advanced-panel is-active" id="advanced-panel-handwriting" aria-labelledby="advanced-tab-handwriting" data-advanced-panel="handwriting">
+                        <article class="advanced-card" id="ai-settings">
+                            <h2 class="advanced-card-title"><span class="card-icon">AI</span>图片识别接口</h2>
+                            <p class="advanced-card-description">在创作大厅点击「AI 识别」使用。配置仅在本次启动期间保留。</p>
+                            <div id="ai-form">
+                                <fieldset>
+                                    <legend>接口协议</legend>
+                                    <label><input type="radio" name="protocol" value="openai" checked /> OpenAI Chat Completions</label>
+                                    <label><input type="radio" id="ai-anthropic" name="protocol" value="anthropic" /> Anthropic Messages</label>
+                                </fieldset>
+                                <label>API 地址
+                                    <input class="field input input-sm" id="ai-url" type="url" required autocomplete="off" placeholder="https://example.com/v1 或完整接口地址" />
+                                </label>
+                                <label>视觉模型名称
+                                    <input class="field input input-sm" id="ai-model" required autocomplete="off" placeholder="填写服务商提供的模型 ID" />
+                                </label>
+                                <label>API Key
+                                    <input class="field input input-sm" id="ai-key" type="password" autocomplete="off" placeholder="本机服务可留空" />
+                                </label>
+                            </div>
+                        </article>
                         <article class="advanced-card">
                             <h2 class="advanced-card-title"><span class="card-icon">💧</span><span>墨迹质感</span></h2>
                             <p class="advanced-card-description">控制边缘晕染与笔压透明度，让生成结果更接近真实墨迹。</p>
@@ -857,6 +878,19 @@
 
     <script src="assets/js/modules/preview-manager.js"></script>
     <script src="assets/js/modules/config-manager.js"></script>
+
+    <dialog id="ai-dialog" aria-labelledby="ai-title">
+        <form id="ai-confirm">
+            <h2 id="ai-title" class="font-bold">AI 图片识别</h2>
+            <p>将逐张发送以下目录中的图片，可能产生费用。请确认服务可信。</p>
+            <p id="ai-summary"></p>
+            <div class="flex justify-end gap-2">
+                <button type="button" class="btn btn-sm" id="ai-cancel">取消</button>
+                <button type="button" class="btn btn-sm" id="ai-edit">修改配置</button>
+                <button type="submit" class="btn btn--primary btn-sm" id="ai-send">发送图片并识别</button>
+            </div>
+        </form>
+    </dialog>
 
     <!-- 生成/OCR 动作拆分：命名空间 → DOM → 后端 → 参数 → 控制器 → 兼容入口 -->
     <script src="assets/js/core/snapwrite.js"></script>
